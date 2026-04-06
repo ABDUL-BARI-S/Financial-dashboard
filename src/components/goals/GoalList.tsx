@@ -49,7 +49,7 @@ export function GoalList() {
       </div>
 
       {goals.length === 0 && (
-        <div className="text-center py-16 text-muted-foreground text-sm">
+        <div className="text-center py-16 text-muted-foreground dark:text-slate-400 text-sm">
           <Target className="h-10 w-10 mx-auto opacity-20 mb-3" />
           No goals yet. Create your first goal!
         </div>
@@ -70,8 +70,8 @@ export function GoalList() {
                       <PiggyBank className="h-5 w-5" style={{ color: goal.color }} />
                     </div>
                     <div>
-                      <p className="font-semibold text-sm">{goal.name}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-semibold text-sm text-foreground dark:text-white">{goal.name}</p>
+                      <p className="text-xs text-muted-foreground dark:text-slate-400">
                         {isComplete ? "Completed!" : daysLeft > 0 ? `${daysLeft} days left` : "Deadline passed"}
                       </p>
                     </div>
@@ -84,7 +84,7 @@ export function GoalList() {
                       {deleteConfirm === goal.id ? (
                         <Button size="sm" variant="destructive" className="h-7 text-xs" onClick={() => { deleteGoal(goal.id); setDeleteConfirm(null); }}>Confirm</Button>
                       ) : (
-                        <Button size="icon" variant="ghost" className="h-7 w-7 text-muted-foreground hover:text-red-500" onClick={() => setDeleteConfirm(goal.id)}>
+                      <Button size="icon" variant="ghost" className="h-7 w-7 text-muted-foreground dark:text-slate-400 hover:text-red-500 dark:hover:text-red-300" onClick={() => setDeleteConfirm(goal.id)}>
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       )}
@@ -94,7 +94,7 @@ export function GoalList() {
 
                 {/* Progress bar */}
                 <div className="space-y-2">
-                  <div className="flex justify-between text-xs text-muted-foreground">
+                  <div className="flex justify-between text-xs text-muted-foreground dark:text-slate-400">
                     <span>{formatCurrency(convertFromINR(goal.savedAmount), false, selectedCurrency, currencyInfo.locale)} saved</span>
                     <span className="font-medium" style={{ color: goal.color }}>{pct}%</span>
                   </div>

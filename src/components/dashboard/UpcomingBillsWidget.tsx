@@ -22,55 +22,112 @@ export function UpcomingBillsWidget() {
   const overdueCount = upcoming.filter((b) => getBillStatus(b.dueDate) === "overdue").length;
 
   return (
-    <Card className="flex flex-col h-full">
-      <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
-        <div className="flex items-center gap-2">
-          <Receipt className="h-4 w-4 text-muted-foreground" />
-          <CardTitle className="text-sm font-semibold">Upcoming Bills</CardTitle>
-          {overdueCount > 0 && (
-            <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">{overdueCount}</span>
-          )}
-        </div>
-        <Link href="/dashboard/bills">
-          <Button variant="ghost" size="sm" className="h-6 text-xs gap-1 text-muted-foreground">
-            View all <ArrowRight className="h-3 w-3" />
-          </Button>
-        </Link>
-      </CardHeader>
-      <CardContent className="flex-1 space-y-2">
-        {upcoming.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full py-8 text-muted-foreground gap-2">
-            <Receipt className="h-8 w-8 opacity-20" />
-            <p className="text-xs">No upcoming bills</p>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+    >
+      <Card className="flex flex-col h-full card-hover border-0 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-800 shadow-modern text-foreground dark:text-white">
+        <CardHeader className="pb-4 flex-row items-center justify-between space-y-0 border-b border-border/50">
+          <div className="flex items-center gap-3">
+            <div className="h-8 w-8 rounded-lg bg-orange-100 dark:bg-orange-950/40 flex items-center justify-center">
+              <Receipt className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+            </div>
+            <div>
+              <CardTitle className="text-base font-semibold text-foreground dark:text-white">Upcoming Bills</CardTitle>
+              <p className="text-xs text-muted-foreground dark:text-slate-400 mt-0.5">{upcoming.length} bills</p>
+            </div>
+            {overdueCount > 0 && (
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white ml-auto"
+              >
+                {overdueCount} overdue
+              </motion.span>
+            )}
           </div>
-        ) : (
-          upcoming.map((bill, i) => {
-            const status = getBillStatus(bill.dueDate);
-            const daysLeft = getDaysUntilDue(bill.dueDate);
-            const isOverdue = status === "overdue";
-            const isDueToday = status === "due_today";
-            return (
-              <motion.div key={bill.id} initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className={`flex items-center justify-between p-2.5 rounded-lg ${isOverdue ? "bg-red-50 dark:bg-red-950/20" : isDueToday ? "bg-amber-50 dark:bg-amber-950/20" : "bg-muted/40"}`}>
-                <div className="flex items-center gap-2 min-w-0">
-                  {isOverdue || isDueToday
-                    ? <AlertCircle className={`h-3.5 w-3.5 shrink-0 ${isOverdue ? "text-red-500" : "text-amber-500"}`} />
-                    : <Clock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium truncate">{bill.name}</p>
-                    <p className={`text-[10px] ${isOverdue ? "text-red-500" : "text-muted-foreground"}`}>
-                      {isOverdue ? `${Math.abs(daysLeft)}d overdue` : isDueToday ? "Due today" : `${daysLeft}d left`}
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs font-semibold shrink-0 ml-2">
-                  {formatCurrency(convertFromINR(bill.amount), false, selectedCurrency, currencyInfo.locale)}
-                </span>
-              </motion.div>
-            );
-          })
-        )}
-      </CardContent>
-    </Card>
+          <Link href="/dashboard/bills">
+            <Button variant="ghost" size="sm" className="h-7 text-xs gap-1 text-muted-foreground dark:text-slate-400 hover:text-foreground dark:hover:text-slate-200 btn-transition">
+              View all <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </CardHeader>
+        <CardContent className="flex-1 pt-4 text-foreground dark:text-white">
+          {upcoming.length === 0 ? (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="flex flex-col items-center justify-center h-32 text-center text-muted-foreground"
+            >
+              <Receipt className="h-8 w-8 opacity-20 mb-2" />
+              <p className="text-sm">No upcoming bills</p>
+            </motion.div>
+          ) : (
+            <motion.div
+              className="space-y-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ staggerChildren: 0.05, delayChildren: 0.1 }}
+            >
+              {upcoming.map((bill) => {
+                const status = getBillStatus(bill.dueDate);
+                const daysLeft = getDaysUntilDue(bill.dueDate);
+                const isOverdue = status === "overdue";
+                const isDueToday = status === "due_today";
+                return (
+                  <motion.div
+                    key={bill.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className={`flex items-center justify-between p-3 rounded-lg transition-colors ${
+                      isOverdue
+                        ? "bg-red-100/50 dark:bg-red-950/30"
+                        : isDueToday
+                        ? "bg-amber-100/50 dark:bg-amber-950/30"
+                        : "hover:bg-accent/5 dark:hover:bg-accent/10"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {isOverdue || isDueToday ? (
+                        <AlertCircle
+                          className={`h-4 w-4 shrink-0 ${
+                            isOverdue
+                              ? "text-red-500 dark:text-red-400"
+                              : "text-amber-500 dark:text-amber-400"
+                          }`}
+                        />
+                      ) : (
+                        <Clock className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      )}
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground dark:text-white truncate">{bill.name}</p>
+                        <p className="text-xs text-muted-foreground dark:text-slate-400 mt-0.5">
+                          {isOverdue
+                            ? `${Math.abs(daysLeft)} days overdue`
+                            : isDueToday
+                            ? "Due today"
+                            : `Due in ${daysLeft} day${daysLeft !== 1 ? "s" : ""}`}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-sm font-semibold text-foreground dark:text-white shrink-0 ml-2 tabular-nums">
+                      {formatCurrency(
+                        convertFromINR(bill.amount),
+                        false,
+                        selectedCurrency,
+                        currencyInfo.locale
+                      )}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          )}
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }

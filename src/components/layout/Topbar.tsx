@@ -1,5 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { RoleSwitcher } from "@/components/shared/RoleSwitcher";
 import { ExportMenu } from "@/components/shared/ExportMenu";
@@ -11,7 +12,7 @@ import { TrendingUp } from "lucide-react";
 import { useEffect } from "react";
 
 const PAGE_TITLES: Record<string, string> = {
-  "/dashboard": "Overview",
+  "/dashboard": "Finance Dashboard",
   "/dashboard/transactions": "Transactions",
   "/dashboard/insights": "Insights",
   "/dashboard/bills": "Bills",
@@ -27,19 +28,31 @@ export function Topbar() {
   useEffect(() => { fetchRates(); }, [fetchRates]);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur w-full">
+    <motion.header 
+      initial={{ y: -60 }} 
+      animate={{ y: 0 }} 
+      transition={{ duration: 0.4 }}
+      className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur-md w-full shadow-sm"
+    >
       {/* Main row */}
       <div className="flex h-16 items-center justify-between gap-2 px-4 md:px-6 overflow-x-hidden">
         {/* Mobile logo */}
         <div className="flex items-center gap-2 md:hidden">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <TrendingUp className="h-4 w-4 text-primary-foreground" />
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent/80 flex items-center justify-center shadow-sm">
+            <TrendingUp className="h-4 w-4 text-white" />
           </div>
-          <span className="font-bold text-base tracking-tight">Zorvyn</span>
+          <span className="font-bold text-base tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Zorvyn</span>
         </div>
 
         {/* Page title — desktop */}
-        <h1 className="hidden md:block text-lg font-semibold">{title}</h1>
+        <motion.h1 
+          initial={{ opacity: 0, x: -20 }} 
+          animate={{ opacity: 1, x: 0 }} 
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="hidden md:block text-lg font-semibold"
+        >
+          {title}
+        </motion.h1>
 
         <div className="flex items-center gap-1.5 ml-auto">
           <div className="hidden md:flex items-center gap-1.5">
@@ -53,13 +66,18 @@ export function Topbar() {
       </div>
 
       {/* Mobile controls row */}
-      <div className="md:hidden flex items-center gap-2 px-4 py-2 border-t border-border/50">
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="md:hidden flex items-center gap-2 px-4 py-2 border-t border-border/50 bg-gradient-to-r from-slate-50 to-white dark:from-slate-800 dark:to-slate-900"
+      >
         <CurrencySelector />
         <ExportMenu />
         <div className="ml-auto">
           <RoleSwitcher />
         </div>
-      </div>
-    </header>
+      </motion.div>
+    </motion.header>
   );
 }

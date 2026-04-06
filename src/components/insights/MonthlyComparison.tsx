@@ -30,7 +30,7 @@ function CustomTooltip({ active, payload, label, code, locale }: {
           <span className="font-medium">{formatCurrency(p.value, false, code, locale)}</span>
         </p>
       ))}
-      <div className="border-t mt-2 pt-2 flex justify-between text-xs text-muted-foreground">
+      <div className="border-t mt-2 pt-2 flex justify-between text-xs text-muted-foreground dark:text-slate-400">
         <span>Net</span>
         <span className={cn("font-semibold", savings >= 0 ? "text-emerald-500" : "text-red-500")}>
           {formatCurrency(savings, true, code, locale)}
@@ -41,9 +41,9 @@ function CustomTooltip({ active, payload, label, code, locale }: {
 }
 
 function MomBadge({ current, previous }: { current: number; previous: number }) {
-  if (previous === 0) return <span className="text-xs text-muted-foreground">—</span>;
+  if (previous === 0) return <span className="text-xs text-muted-foreground dark:text-slate-400">—</span>;
   const pct = ((current - previous) / previous) * 100;
-  if (Math.abs(pct) < 0.5) return <span className="flex items-center gap-0.5 text-xs text-muted-foreground"><Minus className="h-3 w-3" />0%</span>;
+  if (Math.abs(pct) < 0.5) return <span className="flex items-center gap-0.5 text-xs text-muted-foreground dark:text-slate-400"><Minus className="h-3 w-3" />0%</span>;
   const up = pct > 0;
   return (
     <span className={cn("flex items-center gap-0.5 text-xs font-medium", up ? "text-red-500" : "text-emerald-500")}>
@@ -94,8 +94,8 @@ export function MonthlyComparison() {
       {/* Bar chart */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Monthly Comparison</CardTitle>
-          <p className="text-xs text-muted-foreground">Income vs expenses — last {chartData.length} months</p>
+          <CardTitle className="text-base text-foreground dark:text-white">Monthly Comparison</CardTitle>
+          <p className="text-xs text-muted-foreground dark:text-slate-400">Income vs expenses — last {chartData.length} months</p>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>
@@ -122,20 +122,20 @@ export function MonthlyComparison() {
       {/* Month-by-month table */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Month-by-Month Breakdown</CardTitle>
-          <p className="text-xs text-muted-foreground">All recorded months with savings rate and expense trend</p>
+          <CardTitle className="text-base text-foreground dark:text-white">Month-by-Month Breakdown</CardTitle>
+          <p className="text-xs text-muted-foreground dark:text-slate-400">All recorded months with savings rate and expense trend</p>
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left py-2.5 px-4 text-xs font-medium text-muted-foreground">Month</th>
-                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground">Income</th>
-                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground">Expenses</th>
-                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground hidden sm:table-cell">vs Prior</th>
-                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground">Net</th>
-                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground hidden sm:table-cell">Savings %</th>
+                  <th className="text-left py-2.5 px-4 text-xs font-medium text-muted-foreground dark:text-slate-400">Month</th>
+                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground dark:text-slate-400">Income</th>
+                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground dark:text-slate-400">Expenses</th>
+                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground dark:text-slate-400 hidden sm:table-cell">vs Prior</th>
+                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground dark:text-slate-400">Net</th>
+                  <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground dark:text-slate-400 hidden sm:table-cell">Savings %</th>
                 </tr>
               </thead>
               <tbody>

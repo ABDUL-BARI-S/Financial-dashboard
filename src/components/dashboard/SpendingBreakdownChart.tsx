@@ -15,10 +15,10 @@ function CustomTooltip({ active, payload, code, locale }: { active?: boolean; pa
   if (!active || !payload?.length) return null;
   const p = payload[0];
   return (
-    <div className="rounded-lg border bg-card p-3 shadow-lg text-sm">
+    <div className="text-muted-foreground dark:text-slate-400">
       <p className="font-semibold">{p.name}</p>
-      <p className="text-muted-foreground">{formatCurrency(p.value, false, code, locale)}</p>
-      <p className="text-muted-foreground">{p.payload.percentage.toFixed(1)}%</p>
+      <p>{formatCurrency(p.value, false, code, locale)}</p>
+      <p>{p.payload.percentage.toFixed(1)}%</p>
     </div>
   );
 }
@@ -38,7 +38,7 @@ export function SpendingBreakdownChart() {
   if (top6.length === 0) {
     return (
       <Card>
-        <CardHeader><CardTitle className="text-base">Spending Breakdown</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base text-foreground dark:text-white">Spending Breakdown</CardTitle></CardHeader>
         <CardContent><EmptyState title="No expense data" description="Add expense transactions to see your spending breakdown." /></CardContent>
       </Card>
     );
@@ -56,8 +56,8 @@ export function SpendingBreakdownChart() {
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Spending Breakdown</CardTitle>
-          <p className="text-xs text-muted-foreground">Click a slice to filter transactions</p>
+          <CardTitle className="text-base text-foreground dark:text-white">Spending Breakdown</CardTitle>
+          <p className="text-xs text-muted-foreground dark:text-slate-400">Click a slice to filter transactions</p>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={280}>

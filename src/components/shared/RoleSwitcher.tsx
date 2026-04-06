@@ -10,17 +10,17 @@ export function RoleSwitcher() {
   return (
     <div className="flex items-center gap-2">
       <Select value={role} onValueChange={(v) => setRole(v as Role)}>
-        <SelectTrigger className="w-36 h-9 text-sm">
+        <SelectTrigger className="w-36 h-9 text-sm text-foreground dark:text-foreground">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="viewer">
+        <SelectContent className="bg-popover dark:bg-slate-900 text-foreground dark:text-white">
+          <SelectItem value="viewer" className="text-foreground dark:text-white focus:bg-accent dark:focus:bg-accent/20">
             <span className="flex items-center gap-2">
               <Eye className="h-3.5 w-3.5 text-blue-500" />
               Viewer
             </span>
           </SelectItem>
-          <SelectItem value="admin">
+          <SelectItem value="admin" className="text-foreground dark:text-white focus:bg-accent dark:focus:bg-accent/20">
             <span className="flex items-center gap-2">
               <Shield className="h-3.5 w-3.5 text-amber-500" />
               Admin

@@ -48,9 +48,9 @@ export function RecurringList() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Recurring Transactions</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-sm text-muted-foreground dark:text-slate-400 mt-0.5">
             Monthly net estimate:&nbsp;
-            <span className={monthlyEstimate >= 0 ? "text-emerald-600" : "text-red-500"}>
+            <span className={monthlyEstimate >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"}>
               {formatCurrency(Math.abs(convertFromINR(monthlyEstimate)), true, selectedCurrency, currencyInfo.locale)}
             </span>
           </p>
@@ -65,7 +65,7 @@ export function RecurringList() {
       {[{ label: "Active", list: activeItems }, { label: "Inactive", list: inactiveItems }].map(({ label, list }) =>
         list.length > 0 ? (
           <div key={label} className="space-y-2">
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{label}</p>
+            <p className="text-xs font-semibold text-muted-foreground dark:text-slate-400 uppercase tracking-wide">{label}</p>
             {list.map((item, i) => (
               <motion.div key={item.id} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}>
                 <Card className={`p-4 ${!item.isActive ? "opacity-60" : ""}`}>
@@ -76,8 +76,8 @@ export function RecurringList() {
                         : <TrendingDown className="h-4 w-4 text-red-500" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-sm">{item.description}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="font-semibold text-sm text-foreground dark:text-white">{item.description}</p>
+                      <p className="text-xs text-muted-foreground dark:text-slate-400 mt-0.5">
                         {CATEGORY_LABELS[item.category]} · {item.frequency} · Next: {item.nextDueDate}
                       </p>
                     </div>
@@ -103,7 +103,7 @@ export function RecurringList() {
                       {deleteConfirm === item.id ? (
                         <Button size="sm" variant="destructive" className="h-7 text-xs" onClick={() => { deleteItem(item.id); setDeleteConfirm(null); }}>Confirm Delete</Button>
                       ) : (
-                        <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-muted-foreground hover:text-red-500" onClick={() => setDeleteConfirm(item.id)}>
+                        <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-muted-foreground dark:text-slate-400 hover:text-red-500 dark:hover:text-red-300" onClick={() => setDeleteConfirm(item.id)}>
                           <Trash2 className="h-3.5 w-3.5" /> Delete
                         </Button>
                       )}

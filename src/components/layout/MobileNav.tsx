@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, ArrowLeftRight, Lightbulb, Receipt, Target, RotateCcw } from "lucide-react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -17,25 +18,38 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-card border-t border-border overflow-x-auto">
+    <motion.nav 
+      initial={{ y: 64 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-card border-t border-border overflow-x-auto shadow-lg"
+    >
       <div className="flex h-full items-center min-w-max px-1">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        {NAV_ITEMS.map(({ href, label, icon: Icon }, idx) => {
           const isActive = href === "/dashboard" ? pathname === href : pathname.startsWith(href);
           return (
-            <Link
+            <motion.div
               key={href}
-              href={href}
-              className={cn(
-                "flex flex-col items-center gap-0.5 px-3 py-2 text-[10px] font-medium transition-colors min-w-[60px]",
-                isActive ? "text-primary" : "text-muted-foreground"
-              )}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.05 }}
             >
-              <Icon className="h-5 w-5" />
-              {label}
-            </Link>
+              <Link
+                href={href}
+                className={cn(
+                  "flex flex-col items-center gap-0.5 px-3 py-2 text-[10px] font-medium transition-all btn-transition min-w-[60px]",
+                  isActive 
+                    ? "text-accent" 
+                    : "text-muted-foreground hover:text-accent"
+                )}
+              >
+                <Icon className="h-5 w-5" />
+                {label}
+              </Link>
+            </motion.div>
           );
         })}
       </div>
-    </nav>
+    </motion.nav>
   );
 }

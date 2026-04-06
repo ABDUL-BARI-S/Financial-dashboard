@@ -55,7 +55,7 @@ export function BillList() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Bill Reminders</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
+          <p className="text-sm text-muted-foreground dark:text-slate-400 mt-0.5">
             {formatCurrency(convertFromINR(totalUnpaid), false, selectedCurrency, currencyInfo.locale)} unpaid
             {overdueCount > 0 && <span className="text-red-500 ml-2">· {overdueCount} overdue</span>}
           </p>
@@ -70,7 +70,7 @@ export function BillList() {
       {/* List */}
       <div className="space-y-2">
         {sorted.length === 0 && (
-          <div className="text-center py-16 text-muted-foreground text-sm">No bills added yet.</div>
+          <div className="text-center py-16 text-muted-foreground dark:text-slate-400 text-sm">No bills added yet.</div>
         )}
         {sorted.map((bill, i) => {
           const status = getBillStatusFull(bill);
@@ -82,7 +82,7 @@ export function BillList() {
                 <div className="flex items-start gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`font-semibold text-sm ${bill.isPaid ? "line-through text-muted-foreground" : ""}`}>{bill.name}</span>
+                      <span className={`font-semibold text-sm ${bill.isPaid ? "line-through text-muted-foreground dark:text-slate-400" : "text-foreground dark:text-white"}`}>{bill.name}</span>
                       <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${cfg.color}`}>
                         {cfg.icon}{cfg.label}
                       </span>
@@ -92,7 +92,7 @@ export function BillList() {
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-xs text-muted-foreground dark:text-slate-400">
                       <span>{CATEGORY_LABELS[bill.category]}</span>
                       <span>Due: {bill.dueDate}</span>
                       {!bill.isPaid && status !== "overdue" && daysLeft > 0 && <span>({daysLeft}d left)</span>}
@@ -110,7 +110,7 @@ export function BillList() {
                         <CheckCircle className="h-3.5 w-3.5" /> Mark Paid
                       </Button>
                     ) : (
-                      <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-muted-foreground" onClick={() => handleUnpaid(bill.id)}>
+                      <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-muted-foreground dark:text-slate-400 hover:text-foreground dark:hover:text-slate-200" onClick={() => handleUnpaid(bill.id)}>
                         <RotateCcw className="h-3 w-3" /> Mark Unpaid
                       </Button>
                     )}
@@ -122,7 +122,7 @@ export function BillList() {
                         Confirm Delete
                       </Button>
                     ) : (
-                      <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-muted-foreground hover:text-red-500" onClick={() => setDeleteConfirm(bill.id)}>
+                      <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-muted-foreground dark:text-slate-400 hover:text-red-500 dark:hover:text-red-300" onClick={() => setDeleteConfirm(bill.id)}>
                         <Trash2 className="h-3.5 w-3.5" /> Delete
                       </Button>
                     )}

@@ -29,13 +29,14 @@ export function SummaryCard({ title, value, changePercent, icon, colorClass, ind
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
     >
-      <Card className="overflow-hidden">
-        <CardContent className="p-5">
+      <Card className="overflow-hidden card-hover border-0 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-800 shadow-modern text-foreground dark:text-white">
+        <CardContent className="p-6 text-foreground dark:text-white">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-muted-foreground font-medium">{title}</p>
-              <p className="text-2xl font-bold mt-1 tabular-nums">
+              <p className="text-sm text-muted-foreground dark:text-slate-400 font-medium">{title}</p>
+              <p className="text-2xl font-bold mt-1 tabular-nums text-gray-900 dark:text-white">
                 <AnimatedNumber value={convertedValue} formatter={currencyFormatter} />
               </p>
             </div>
@@ -49,17 +50,17 @@ export function SummaryCard({ title, value, changePercent, icon, colorClass, ind
             ) : isNegative ? (
               <TrendingDown className="h-3.5 w-3.5 text-red-500" />
             ) : (
-              <Minus className="h-3.5 w-3.5 text-muted-foreground" />
+              <Minus className="h-3.5 w-3.5 text-muted-foreground dark:text-slate-400" />
             )}
             <span
               className={cn(
                 "text-xs font-medium",
-                isPositive ? "text-emerald-500" : isNegative ? "text-red-500" : "text-muted-foreground"
+                isPositive ? "text-emerald-500" : isNegative ? "text-red-500" : "text-muted-foreground dark:text-slate-400"
               )}
             >
               {formatPercent(changePercent)}
             </span>
-            <span className="text-xs text-muted-foreground">vs last month</span>
+            <span className="text-xs text-muted-foreground dark:text-slate-400">vs last month</span>
           </div>
         </CardContent>
       </Card>

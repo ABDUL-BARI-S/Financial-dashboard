@@ -1,48 +1,58 @@
 @import "tailwindcss";
 
 :root {
+  /* Light theme - Modern professional palette */
   --background: 0 0% 100%;
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
   --card-foreground: 222.2 84% 4.9%;
   --popover: 0 0% 100%;
   --popover-foreground: 222.2 84% 4.9%;
-  --primary: 221.2 83.2% 53.3%;
+  /* Primary: Deep blue */
+  --primary: 224 71.4% 43.9%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
+  /* Secondary: Light gray */
+  --secondary: 210 16.7% 97.1%;
   --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
+  /* Muted: Subtle gray */
+  --muted: 210 16.7% 93.1%;
+  --muted-foreground: 215.4 16.3% 50.9%;
+  /* Accent: Vibrant green/purple */
+  --accent: 132.7 72.2% 45.1%;
+  --accent-foreground: 210 40% 98%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
-  --radius: 0.5rem;
+  --border: 210 16.7% 91.1%;
+  --input: 210 16.7% 94.1%;
+  --ring: 224 71.4% 53.9%;
+  --radius: 0.75rem;
 }
 
 .dark {
+  /* Dark theme - Modern professional palette */
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
-  --card: 222.2 84% 6%;
+  --card: 222 78.1% 8.6%;
   --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 6%;
+  --popover: 222 78.1% 8.6%;
   --popover-foreground: 210 40% 98%;
-  --primary: 217.2 91.2% 59.8%;
+  /* Primary: Deep blue */
+  --primary: 224 71.4% 63.9%;
   --primary-foreground: 222.2 47.4% 11.2%;
+  /* Secondary: Dark slate */
   --secondary: 217.2 32.6% 17.5%;
   --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
+  /* Muted: Dark gray */
+  --muted: 217.2 32.6% 25%;
   --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
+  /* Accent: Vibrant green */
+  --accent: 132.7 72.2% 55.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 224.3 76.3% 48%;
+  --border: 217.2 32.6% 20%;
+  --input: 217.2 32.6% 20%;
+  --ring: 224 71.4% 63.9%;
 }
 
 @theme inline {
@@ -75,6 +85,50 @@
   box-sizing: border-box;
 }
 
+/* Smooth animations and transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
 /* Smooth theme transition — applies to background and border only to avoid slowing hover effects */
 *, *::before, *::after {
   transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -85,6 +139,44 @@ body {
   color: hsl(var(--foreground));
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enhanced card shadows */
+.shadow-sm-modern {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow-modern {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-lg-modern {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Hover effect for cards */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Button transitions */
+.btn-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-transition:hover {
+  transform: translateY(-2px);
+}
+
+.btn-transition:active {
+  transform: translateY(0);
 }
 
 /* Scrollbar styling */
@@ -101,4 +193,17 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
+}
+
+/* Ensure dark mode text is visible */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  color: hsl(var(--foreground));
+}
+
+html.dark * {
+  color-scheme: dark;
 }

@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 function CustomTooltip({ active, payload, label, symbol, code, locale }: { active?: boolean; payload?: Array<{ name: string; value: number; color: string }>; label?: string; symbol: string; code: string; locale: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border bg-card p-3 shadow-lg text-sm">
+    <div className="rounded-lg border bg-card dark:bg-slate-800 p-3 shadow-lg text-sm text-foreground dark:text-white">
       <p className="font-semibold mb-2">{label}</p>
       {payload.map((p) => (
         <p key={p.name} style={{ color: p.color }} className="flex justify-between gap-4">
@@ -45,7 +45,7 @@ export function BalanceTrendChart() {
   if (balanceTrend.length === 0) {
     return (
       <Card>
-        <CardHeader><CardTitle className="text-base">Balance Trend</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base text-foreground dark:text-white">Balance Trend</CardTitle></CardHeader>
         <CardContent><EmptyState title="No data" description="Add transactions to see your balance trend." /></CardContent>
       </Card>
     );
@@ -55,8 +55,8 @@ export function BalanceTrendChart() {
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Balance Trend</CardTitle>
-          <p className="text-xs text-muted-foreground">Cumulative balance over time</p>
+          <CardTitle className="text-base text-foreground dark:text-white">Balance Trend</CardTitle>
+          <p className="text-xs text-muted-foreground dark:text-slate-400">Cumulative balance over time</p>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={280}>
